@@ -1,0 +1,1 @@
+window.FIREBASE_CONFIG={apiKey:"AIzaSyCoGPQ_h4a_YqAMYrrAD5GSMthLlLr0koY",authDomain:"oreva-da17b.firebaseapp.com",projectId:"oreva-da17b",storageBucket:"oreva-da17b.firebasestorage.app",messagingSenderId:"321520517559",appId:"1:321520517559:web:527496515436dbc2e92832"};
