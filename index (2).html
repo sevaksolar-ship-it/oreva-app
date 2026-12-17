@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Odisha Renewable Energy Vendors Association</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap">
+<style>
+:root{--bg:#f4f7f3;--card:#fff;--ink:#16211d;--mute:#5d6b65;--line:#dfe3da;--brand:#17306b;--brand-ink:#fff;--sun:#f28c1b;--green:#3a9a2e;--chip:#e7edf4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101815;--card:#18231f;--ink:#eef2ee;--mute:#9db0a7;--line:#2a3a34;--brand:#8fb0ff;--brand-ink:#0b1530;--sun:#f5a03a;--green:#6fc45f;--chip:#223029}}
+:root[data-theme="dark"]{--bg:#101815;--card:#18231f;--ink:#eef2ee;--mute:#9db0a7;--line:#2a3a34;--brand:#8fb0ff;--brand-ink:#0b1530;--sun:#f5a03a;--green:#6fc45f;--chip:#223029}
+*{box-sizing:border-box}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.15}
+header{background:var(--card);border-bottom:4px solid var(--green);padding:14px 16px;display:flex;gap:14px;align-items:center}
+header img{width:76px;height:76px;border-radius:50%;flex:none}
+header h1{font-size:1.2rem;font-weight:800;color:var(--brand)}
+header p{margin:4px 0 0;color:var(--mute);font-size:.9rem}
+main{max-width:640px;margin:0 auto;padding:16px}
+.view{display:none}.view.on{display:block}
+input,select,button,textarea{font:inherit;color:inherit}
+.field{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);min-height:46px}
+.field:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;gap:8px;margin-bottom:12px}.row>*{flex:1;min-width:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.chip{flex:none;border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:7px 14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.count{color:var(--mute);font-size:.9rem;margin:2px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.card h3{font-size:1.05rem}
+.meta{color:var(--mute);font-size:.9rem;margin:3px 0 8px}
+.tag{display:inline-block;background:var(--chip);border-radius:6px;padding:2px 8px;font-size:.82rem;margin:0 6px 4px 0}
+.badge{float:right;font-size:.8rem;color:var(--brand);font-weight:700}
+.call{display:inline-block;margin-top:6px;padding:9px 16px;border-radius:10px;background:var(--brand);color:var(--brand-ink);text-decoration:none;font-weight:600}
+.notice time{color:var(--mute);font-size:.85rem}
+.notice.new{border-left:5px solid var(--sun)}
+label{display:block;font-weight:600;margin:12px 0 5px}
+.go{width:100%;margin-top:18px;padding:14px;border:0;border-radius:12px;background:var(--brand);color:var(--brand-ink);font-weight:700;cursor:pointer}
+.ok{background:var(--chip);border-radius:12px;padding:14px;margin-top:14px}
+.err{color:#c0392b;font-size:.9rem;margin-top:4px}
+.empty{text-align:center;color:var(--mute);padding:28px 8px}
+.note{color:var(--mute);font-size:.82rem;margin-top:18px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav a{flex:1;text-align:center;padding:12px 2px;text-decoration:none;color:var(--mute);font-weight:600;font-size:.8rem}
+nav a[aria-current="page"]{color:var(--brand);box-shadow:inset 0 3px 0 var(--sun)}
+.sm{padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--chip);cursor:pointer;margin:6px 6px 0 0}
+body:not(.admin) nav a[data-v="admin"]{display:none}
+textarea.field{resize:vertical}
+.hero{background:var(--brand);color:var(--brand-ink);border-radius:16px;padding:20px 18px;margin-bottom:14px;border-bottom:4px solid var(--green)}
+.hero h2{font-size:1.5rem}.hero p{margin:8px 0 0;opacity:.92}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center}
+.stat b{display:block;font:800 1.4rem "Bricolage Grotesque",system-ui,sans-serif;color:var(--brand)}.stat span{font-size:.72rem;color:var(--mute)}
+.plan{display:inline-block;background:var(--sun);color:#1a1200;border-radius:6px;padding:2px 8px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+.auth{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;padding:28px 18px}.auth>*{max-width:420px;margin-left:auto;margin-right:auto}
+nav{display:none}body{padding-bottom:24px}
+.mbtn{margin-left:auto;flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--brand);font-size:1.4rem;cursor:pointer}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:78%;max-width:300px;background:var(--card);z-index:31;transform:translateX(-100%);transition:transform .2s;padding:calc(18px + env(safe-area-inset-top,0px)) 0 18px;overflow:auto}
+.drawer.on{transform:none}
+.drawer a{display:block;padding:14px 20px;color:var(--ink);text-decoration:none;font-weight:600}
+.drawer a[aria-current="page"]{color:var(--brand);background:var(--chip);box-shadow:inset 4px 0 0 var(--sun)}
+.lang{display:flex;gap:6px;padding:14px 16px}.lang button{flex:1;padding:9px 4px;border:1px solid var(--line);border-radius:8px;background:var(--chip);color:var(--ink);cursor:pointer}
+.idcard{display:flex;gap:14px;align-items:center;background:var(--card);border:2px solid var(--brand);border-top-width:8px;border-radius:14px;padding:16px}.idcard img{border-radius:50%;flex:none}
+.auth{background:#fbf6df;color:#16211d;padding:0;min-height:100%}.auth label{color:#16211d}
+.alogo{width:120px;height:120px;border-radius:50%;display:block;margin:28px auto 8px}
+.atag{text-align:center;font:800 1.05rem "Bricolage Grotesque",system-ui,sans-serif;color:#17306b;margin:0 auto 18px;padding:0 24px}
+.acard{background:#fff;border-radius:18px;width:calc(100% - 40px);max-width:400px;margin:0 auto;padding:22px 20px;box-shadow:0 4px 18px rgba(0,0,0,.12);position:relative;z-index:2}
+.aq{font-size:1.1rem;margin:0 0 10px}
+.uline{width:100%;border:0;border-bottom:3px solid #c9c9c9;background:transparent;font-size:1.25rem;padding:12px 2px;color:#16211d;outline:none;margin-top:6px}.uline:focus{border-color:#17306b}
+.go{background:#17306b;color:#fff}
+.gst{display:block;width:100%;margin-top:12px;padding:15px;border:0;border-radius:12px;background:#e8edf7;color:#17306b;font-weight:700;font-size:1rem;cursor:pointer}
+.reg{text-align:center;font-size:.95rem;margin:14px 0 0;color:#16211d}.reg a{color:#17306b;font-weight:700}
+.adeco{position:relative;height:200px;margin:-20px auto 0;overflow:hidden;max-width:420px}.adeco i{position:absolute;border-radius:50%;display:block}
+body.guest .stats,body.guest a.call[href="#members"],body.guest a.call[href="#profile"]{display:none}
+
+header{position:sticky;top:0;z-index:10;background:linear-gradient(135deg,#17306b,#1f5aa6);border-bottom:0;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;gap:10px;color:#fff;box-shadow:0 2px 10px rgba(10,25,60,.25)}
+header img{width:38px;height:38px;background:#fff;padding:2px}header h1{color:#fff;font-size:1.15rem;letter-spacing:.06em}header p{color:#cfe0ff;font-size:.7rem;margin:0;line-height:1.2}
+.mbtn{margin-left:0;background:rgba(255,255,255,.16);color:#fff;border:0;width:42px;height:42px}
+:root{padding-top:0}
+.view>h2{border-left:5px solid var(--sun);padding-left:10px}
+.card{border-radius:16px;box-shadow:0 1px 4px rgba(20,40,80,.08)}
+.hero{background:linear-gradient(135deg,#17306b 0%,#1f5aa6 62%,#2f9a52 125%);border-bottom:0;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#f5c542 0 26%,transparent 27%),repeating-conic-gradient(rgba(245,197,66,.55) 0 7deg,transparent 7deg 16deg);opacity:.85}
+.hero h2,.hero p{position:relative;max-width:85%}
+.stat{border-top:3px solid var(--green)}.stat:nth-child(2){border-top-color:var(--sun)}.stat:nth-child(3){border-top-color:#1f5aa6}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.tile{display:flex;flex-direction:column;gap:10px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink);font-weight:700;box-shadow:0 1px 4px rgba(20,40,80,.08)}
+.ti{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(23,48,107,.12)}
+.ti svg{width:26px;height:26px;fill:var(--brand)}
+.tile:nth-child(2) .ti,.tile:nth-child(5) .ti{background:rgba(58,154,46,.15)}.tile:nth-child(2) svg,.tile:nth-child(5) svg{fill:var(--green)}
+.tile:nth-child(3) .ti,.tile:nth-child(6) .ti{background:rgba(242,140,27,.16)}.tile:nth-child(3) svg,.tile:nth-child(6) svg{fill:var(--sun)}
+body.guest .tile.mo{display:none}
+.vc{display:flex;gap:12px}.vb{flex:1;min-width:0}
+.av{width:46px;height:46px;flex:none;border-radius:12px;background:linear-gradient(135deg,#17306b,#3a9a2e);color:#fff;font:800 1.2rem "Bricolage Grotesque",system-ui,sans-serif;display:flex;align-items:center;justify-content:center}
+.drawer{padding-top:0}
+.dhead{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#17306b,#1f5aa6);color:#fff;padding:calc(20px + env(safe-area-inset-top,0px)) 18px 18px;margin-bottom:8px}
+.dhead img{border-radius:50%;background:#fff;padding:2px}.dhead b{display:block;font-size:1.2rem;letter-spacing:.06em}.dhead span{font-size:.8rem;color:#cfe0ff;word-break:break-all}
+.drawer a{display:flex;gap:16px;align-items:center}.drawer a svg{width:22px;height:22px;fill:var(--mute);flex:none}.drawer a[aria-current="page"] svg{fill:var(--brand)}
+#splash{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#17306b,#1f5aa6 70%,#2f9a52);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px;transition:opacity .4s}
+#splash img{border-radius:50%;background:#fff;padding:4px;margin-bottom:10px}#splash b{font-size:2rem;letter-spacing:.12em}#splash span{color:#cfe0ff;font-size:.9rem}
+</style>
+</head>
+<body>
+<div id="splash"><img src="logo.jpg" alt="" width="120" height="120"><b>OREVA</b><span>Odisha Renewable Energy Vendors Association</span></div>
+<div id="auth" class="auth" hidden>
+  <img class="alogo" src="logo.jpg" alt="OREVA logo" width="120" height="120">
+  <div class="atag">Odisha Renewable Energy Vendors Association</div>
+  <div class="acard">
+    <div id="p-login">
+      <p class="aq" id="a-q">Enter your registered email</p>
+      <input id="a-em" class="uline" type="email" placeholder="Email Address" aria-label="Email address" autocomplete="email">
+      <div id="p-pw" hidden><input id="a-pw" class="uline" type="password" placeholder="Password (6 or more characters)" aria-label="Password" autocomplete="current-password"></div>
+      <div class="err" id="a-err" role="alert"></div>
+      <button class="go" id="a-next" type="button">Next</button>
+      <button class="gst" id="a-guest" type="button">Continue as Guest</button>
+      <p class="reg"><span id="a-regtxt">Haven’t registered with OREVA yet?</span><br><a href="#" id="a-reg">Click here</a><span id="a-regtail"> to Register Now</span></p>
+      <p class="reg"><a href="#" id="a-fg">Forgot password?</a> &nbsp;·&nbsp; <a href="#" id="a-eq">Send an enquiry</a></p>
+    </div>
+    <div id="eqbox" hidden>
+      <p class="aq">Send us an enquiry</p>
+      <label for="e-n">Your name</label><input id="e-n" class="field"><label for="e-p">Mobile number</label><input id="e-p" class="field" inputmode="tel"><label for="e-d">District</label><select id="e-d" class="field"></select><label for="e-m">What do you need?</label><textarea id="e-m" class="field" rows="3"></textarea>
+      <div class="err" id="e-err" role="alert"></div><button class="go" id="e-go" type="button">Send enquiry</button>
+      <p class="reg"><a href="#" id="a-eqb">Back</a></p>
+    </div>
+  </div>
+  <div class="adeco"><i style="left:-60px;bottom:-50px;width:180px;height:180px;background:#f28c1b"></i><i style="right:-50px;bottom:20px;width:150px;height:150px;border:16px solid #3a9a2e;opacity:.75"></i><i style="left:50%;margin-left:-80px;bottom:-80px;width:160px;height:160px;background:#17306b"></i><i style="right:90px;bottom:-30px;width:70px;height:70px;background:#f5c542"></i></div>
+</div>
+<header><button class="mbtn" id="mb" type="button" aria-label="Menu">☰</button><img src="logo.jpg" alt="" width="38" height="38"><div><h1>OREVA</h1><p>Odisha Renewable Energy Vendors Association</p></div></header>
+<div id="scrim" class="scrim" hidden></div>
+<aside id="drawer" class="drawer"><div class="dhead"><img src="logo.jpg" alt="" width="54" height="54"><div><b>OREVA</b><span id="dwho">Guest</span></div></div><div id="dnav"></div><div class="lang"><button type="button" data-l="en">English</button><button type="button" data-l="hi">हिन्दी</button><button type="button" data-l="or">ଓଡ଼ିଆ</button></div></aside>
+<main>
+<div class="card" id="banner" hidden></div>
+<section id="home" class="view">
+  <div class="hero">
+    <h2 id="hh">Powering Odisha’s solar future</h2>
+    <p>OREVA brings together renewable energy vendors across Odisha. Find trusted vendors, stay updated on notices and grow your skills.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="h-v">–</b><span>Vendors</span></div>
+    <div class="stat"><b id="h-ok">–</b><span>Verified</span></div>
+    <div class="stat"><b id="h-d">–</b><span>Districts</span></div>
+    <div class="stat"><b id="h-c">–</b><span>DISCOMs</span></div>
+  </div>
+  <div class="tiles">
+    <a class="tile mo" href="#members" data-k="members"><b class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></b><span>Vendors</span></a>
+    <a class="tile" href="#notices" data-k="notices"><b class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></b><span>Notices</span></a>
+    <a class="tile" href="#events" data-k="events"><b class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg></b><span>Events</span></a>
+    <a class="tile" href="#training" data-k="training"><b class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg></b><span>Training</span></a>
+    <a class="tile mo" href="#card" data-k="card"><b class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM9 7a2 2 0 110 4 2 2 0 010-4zm4 9H5v-1c0-1.33 2.67-2 4-2s4 .67 4 2v1zm6-3h-4v-2h4v2zm0-3h-4V8h4v2z"/></svg></b><span>Member card</span></a>
+    <a class="tile mo" href="#profile" data-k="profile"><b class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></b><span>Profile</span></a>
+  </div>
+  <div class="card"><span class="plan">Planned</span><h3>OREVA Training Centre</h3><p style="margin:6px 0 8px">OREVA plans to build its own training centre for solar technicians, with hands-on practice and skill assessment leading to certification.</p><a href="#training" style="color:var(--brand);font-weight:700">See the training plan</a></div>
+  <div class="card"><h3>What our members do</h3><p style="margin:8px 0 0"><span class="tag">Rooftop solar</span><span class="tag">Solar pumps</span><span class="tag">Water heating</span><span class="tag">Commercial and industrial</span><span class="tag">Street lights</span></p></div>
+</section>
+<section id="members" class="view">
+  <input id="q" class="field" type="search" placeholder="Search by name, district or service" aria-label="Search vendors" style="margin-bottom:12px">
+  <div class="row"><select id="dist" class="field" aria-label="District"></select><select id="disc" class="field" aria-label="DISCOM"></select></div>
+  <div class="chips" id="cats"></div>
+  <div class="count" id="cnt"></div>
+  <div id="list"><div class="empty">Loading…</div></div>
+</section>
+<section id="notices" class="view"><div id="nlist"><div class="empty">Loading…</div></div></section>
+<section id="training" class="view">
+  <h2 style="font-size:1.3rem">Training and certification</h2>
+  <p class="meta">Our plan for building skills and trust among Odisha’s solar vendors. Dates will be announced in Notices.</p>
+  <div class="card"><span class="plan">Planned · Long term</span><h3>OREVA Training Centre</h3><p style="margin:6px 0 0">OREVA intends to build its own training centre to train skilled solar technicians. Courses, location and facilities will be announced once finalised.</p></div>
+  <div class="card"><span class="plan">Planned · Phase 1</span><h3>Vendor orientation</h3><p style="margin:6px 0 0">PM Surya Ghar process, OREDA empanelment, DISCOM net-metering steps and the documents vendors must keep.</p></div>
+  <div class="card"><span class="plan">Planned · Phase 2</span><h3>Technical training</h3><p style="margin:6px 0 0">Rooftop solar design and installation, solar pump installation, solar water heating, electrical safety and safety at height.</p></div>
+  <div class="card"><span class="plan">Planned · Phase 3</span><h3>Association certification</h3><p style="margin:6px 0 0">A skill assessment for members, a certificate, a Certified badge in the vendor directory, a member ID card and yearly renewal.</p></div>
+  <div class="card"><span class="plan">Planned · Phase 4</span><h3>Partnerships</h3><p style="margin:6px 0 0">Tie-ups with ITIs, skill-development bodies and equipment makers for recognised courses and trainers.</p></div>
+  <p class="note">This is a roadmap, not a schedule. Certificates will be issued by the association unless a government-recognised body is partnered for a course.</p>
+</section>
+<section id="events" class="view"><h2 style="font-size:1.3rem;margin-bottom:10px">Events</h2><div id="evlist"></div></section>
+<section id="docs" class="view"><h2 style="font-size:1.3rem;margin-bottom:10px">Documents</h2><div id="dclist"></div></section>
+<section id="card" class="view"><h2 style="font-size:1.3rem;margin-bottom:10px">Member card</h2><div id="idc"></div></section>
+<section id="profile" class="view">
+  <h2 style="font-size:1.3rem">My profile</h2>
+  <p class="meta" id="pstat"></p>
+  <label for="f-owner">Owner name</label><input id="f-owner" class="field" autocomplete="name">
+  <label for="f-firm">Firm name</label><input id="f-firm" class="field" autocomplete="organization">
+  <label for="f-dist">District</label><select id="f-dist" class="field"></select>
+  <label>DISCOM areas you work in</label><div class="chips" id="f-discs" style="flex-wrap:wrap"></div>
+  <label>Main work</label><div class="chips" id="f-cats" style="flex-wrap:wrap"></div>
+  <label for="f-ph">Mobile number</label><input id="f-ph" class="field" inputmode="tel" autocomplete="tel">
+  <label for="f-oreda">OREDA empanelment number</label><input id="f-oreda" class="field">
+  <label for="f-addr">Office address</label><input id="f-addr" class="field" autocomplete="street-address">
+  <label for="f-about">About your firm</label><textarea id="f-about" class="field" rows="3"></textarea>
+  <div class="err" id="err" role="alert"></div>
+  <button class="go" id="save" type="button">Save profile</button>
+  <div class="ok" id="saved" hidden>Profile saved. Your details now show in the vendor directory.</div>
+  <button class="sm" id="out" type="button" style="margin-top:14px">Sign out</button>
+</section>
+<section id="admin" class="view">
+  <h2 style="font-size:1.3rem">Admin</h2>
+  <h3 style="margin:14px 0 4px">Post a notice</h3>
+  <input id="n-t" class="field" placeholder="Title" style="margin-bottom:8px">
+  <textarea id="n-b" class="field" rows="3" placeholder="Notice text"></textarea>
+  <button class="go" id="npost" type="button" style="margin-top:10px">Post notice</button>
+  <h3 style="margin:22px 0 4px">Post an event</h3>
+  <input id="ev-t" class="field" placeholder="Title" style="margin-bottom:8px"><input id="ev-d" class="field" placeholder="Date and time" style="margin-bottom:8px"><input id="ev-p" class="field" placeholder="Place" style="margin-bottom:8px"><textarea id="ev-b" class="field" rows="2" placeholder="Details"></textarea>
+  <button class="go" id="ev-post" type="button" style="margin-top:10px">Post event</button>
+  <h3 style="margin:22px 0 4px">Add a document link</h3>
+  <input id="dc-t" class="field" placeholder="Title" style="margin-bottom:8px"><input id="dc-u" class="field" placeholder="https://..." inputmode="url"><div class="err" id="dc-err"></div>
+  <button class="go" id="dc-post" type="button" style="margin-top:10px">Add document</button>
+  <h3 style="margin:22px 0 8px">Customer enquiries</h3><div id="aenq"></div>
+  <h3 style="margin:22px 0 8px">Events and documents</h3><div id="aev"></div>
+  <h3 style="margin:22px 0 8px">Members</h3>
+  <div id="alist"></div>
+  <h3 style="margin:22px 0 8px">Posted notices</h3>
+  <div id="anotes"></div>
+</section>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+var DISTRICTS=["Angul","Balangir","Balasore","Bargarh","Bhadrak","Boudh","Cuttack","Deogarh","Dhenkanal","Gajapati","Ganjam","Jagatsinghpur","Jajpur","Jharsuguda","Kalahandi","Kandhamal","Kendrapara","Kendujhar (Keonjhar)","Khordha (Bhubaneswar)","Koraput","Malkangiri","Mayurbhanj","Nabarangpur","Nayagarh","Nuapada","Puri","Rayagada","Sambalpur","Subarnapur (Sonepur)","Sundargarh"];
+var DISCOMS=["TPCODL (Central Odisha)","TPNODL (Northern Odisha)","TPSODL (Southern Odisha)","TPWODL (Western Odisha)"];
+var CATS=["Rooftop solar","Solar pumps","Water heating","Commercial and industrial","Street lights"];
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function opts(sel,arr,first){sel.innerHTML=(first?'<option value="">'+first+'</option>':'')+arr.map(function(x){return '<option>'+esc(x)+'</option>'}).join('')}
+var db=null,user=null,uid=null,adm=false,mem=[],ver={},notes=[],st={q:"",d:"",c:"",e:""},pc=[],pd=[],filled=false,got=false;
+opts($("dist"),DISTRICTS,"All districts");opts($("disc"),DISCOMS,"All DISCOMs");opts($("f-dist"),DISTRICTS);
+function ban(t){var b=$("banner");b.hidden=false;b.textContent=t;$("list").innerHTML="";$("nlist").innerHTML=""}
+function chipRow(el,sel,multi){el.innerHTML=(multi?[]:[""]).concat(CATS).map(function(c){var on=multi?pc.indexOf(c)>-1:st.c===c;return '<button class="chip" type="button" data-c="'+esc(c)+'" aria-pressed="'+on+'">'+(c||"All")+'</button>'}).join('')}
+function digits(p){return String(p||"").replace(/\D/g,"")}
+function dchips(){$("f-discs").innerHTML=DISCOMS.map(function(c){return '<button class="chip" type="button" data-c="'+esc(c)+'" aria-pressed="'+(pd.indexOf(c)>-1)+'">'+esc(c)+'</button>'}).join('')}
+function hstats(){var ds={},cs={},n=0,v=0;mem.forEach(function(m){if(!m.firm)return;n++;if(ver[m.id])v++;if(m.dist)ds[m.dist]=1;(m.discoms||[]).forEach(function(x){cs[x]=1})});$("h-v").textContent=n;$("h-ok").textContent=v;$("h-d").textContent=Object.keys(ds).length;$("h-c").textContent=Object.keys(cs).length}
+function render(){
+  hstats();
+  var q=st.q.toLowerCase();
+  var r=mem.filter(function(m){
+    var cs=m.cats||[],h=((m.firm||"")+" "+(m.owner||"")+" "+(m.dist||"")+" "+cs.join(" ")).toLowerCase();
+    return m.firm&&(!q||h.indexOf(q)>-1)&&(!st.d||m.dist===st.d)&&(!st.e||(m.discoms||[]).indexOf(st.e)>-1)&&(!st.c||cs.indexOf(st.c)>-1)});
+  $("cnt").textContent=r.length+(r.length===1?" vendor":" vendors");
+  $("list").innerHTML=r.length?r.map(function(m){var p=digits(m.ph);return '<div class="card vc"><div class="av">'+esc((m.firm||"?").trim().charAt(0).toUpperCase())+'</div><div class="vb">'+(ver[m.id]?'<span class="badge">&#10003; Verified</span>':'')+'<h3>'+esc(m.firm)+'</h3><div class="meta">'+esc(m.owner)+', '+esc(m.dist)+'</div>'+(m.cats||[]).map(function(c){return '<span class="tag">'+esc(c)+'</span>'}).join('')+(m.discoms||[]).map(function(c){return '<span class="tag">'+esc(c.split(' ')[0])+'</span>'}).join('')+(m.about?'<p style="margin:6px 0">'+esc(m.about)+'</p>':'')+(m.addr?'<div class="meta">'+esc(m.addr)+(m.oreda?' · OREDA '+esc(m.oreda):'')+'</div>':'')+(p?'<a class="call" href="tel:'+p+'">Call '+p+'</a>':'')+'</div></div>'}).join(''):'<div class="empty">No vendors found yet. Members appear here after saving their profile.</div>';
+}
+function nrender(){
+  var h=notes.length?notes.map(function(n,i){return '<div class="card notice'+(i===0?' new':'')+'"><h3>'+esc(n.t)+'</h3><time>'+new Date(n.ts).toLocaleDateString()+'</time><p style="margin:8px 0 0;white-space:pre-wrap">'+esc(n.b)+'</p></div>'}).join(''):'<div class="empty">No notices yet.</div>';
+  $("nlist").innerHTML=h;
+  if(adm)$("anotes").innerHTML=notes.map(function(n){return '<div class="card"><strong>'+esc(n.t)+'</strong><br><button class="sm" data-act="dn" data-id="'+esc(n.id)+'">Delete</button></div>'}).join('')||'<div class="empty">None.</div>';
+}
+function arender(){
+  if(!adm)return;
+  $("alist").innerHTML=mem.map(function(m){return '<div class="card"><h3>'+esc(m.firm||"(no firm name)")+'</h3><div class="meta">'+esc(m.owner)+', '+esc(m.dist)+' · '+esc(digits(m.ph))+'</div><span class="tag">'+(ver[m.id]?'Verified':'Pending')+'</span><br><button class="sm" data-act="v" data-id="'+esc(m.id)+'">'+(ver[m.id]?'Remove verification':'Verify')+'</button><button class="sm" data-act="c" data-id="'+esc(m.id)+'">'+(certs[m.id]?'Remove certificate':'Award certificate')+'</button><button class="sm" data-act="rm" data-id="'+esc(m.id)+'">Remove member</button></div>'}).join('')||'<div class="empty">No members yet.</div>';
+}
+function fill(){card();
+  var mine=mem.filter(function(m){return m.id===uid})[0];
+  $("pstat").textContent=mine?(ver[uid]?"Verified member.":"Saved. Waiting for verification by the association."):"Create your profile to appear in the vendor directory.";
+  if(filled||!got)return;filled=true;
+  if(!mine)return;
+  $("f-owner").value=mine.owner||"";$("f-firm").value=mine.firm||"";$("f-dist").value=mine.dist||DISTRICTS[0];
+  $("f-ph").value=mine.ph||"";$("f-oreda").value=mine.oreda||"";$("f-addr").value=mine.addr||"";$("f-about").value=mine.about||"";
+  pc=(mine.cats||[]).slice();pd=(mine.discoms||[]).slice();chipRow($("f-cats"),0,true);dchips();
+}
+function fail(){ban("Could not load data. Check your connection and sign-in, then reopen the app.")}
+var unsubs=[];
+function stop(){unsubs.forEach(function(u){u()});unsubs=[];mem=[];ver={};notes=[];certs={};evs=[];docs=[];enq=[];filled=false;got=false}
+function start(){
+  stop();
+  var t=setTimeout(function(){if(!got)$("list").innerHTML='<div class="empty">Loading is taking longer than usual.</div>'},10000);
+  unsubs.push(db.collection("members").onSnapshot(function(s){got=true;clearTimeout(t);mem=s.docs.map(function(d){return Object.assign({},d.data(),{id:d.id})});render();fill();arender()},fail));
+  unsubs.push(db.collection("verified").onSnapshot(function(s){ver={};s.docs.forEach(function(d){ver[d.id]=true});render();fill();arender()},fail));
+  unsubs.push(db.collection("notices").onSnapshot(function(s){notes=s.docs.map(function(d){return Object.assign({},d.data(),{id:d.id})}).sort(function(a,b){return (b.ts||0)-(a.ts||0)});nrender()},fail));
+  more();
+}
+function showAuth(m,eq){$("auth").hidden=false;$("a-err").textContent=m||"";$("p-login").hidden=!!eq;$("eqbox").hidden=!eq}
+function authErr(e){var c=(e&&e.code)||"";return /wrong-password|invalid-credential|user-not-found/.test(c)?"Email or password is not correct.":/email-already/.test(c)?"This email already has an account. Use Sign in.":/weak-password/.test(c)?"Use a password of 6 or more characters.":/invalid-email/.test(c)?"Enter a valid email address.":/network/.test(c)?"No internet connection.":"Could not sign in. Try again."}
+function init(){
+  if(!window.firebase||!window.FIREBASE_CONFIG||FIREBASE_CONFIG.apiKey==="YOUR_API_KEY"){showAuth("Firebase is not set up yet. Fill in www/firebase-config.js.");return}
+  firebase.initializeApp(FIREBASE_CONFIG);
+  var auth=firebase.auth();db=firebase.firestore();
+  var pwErr=function(e){$("a-err").textContent=authErr(e)};
+  $("a-next").onclick=function(){
+    var em=$("a-em").value.trim();
+    if(!/^\S+@\S+\.\S+$/.test(em)){$("a-err").textContent="Enter a valid email address.";return}
+    $("a-err").textContent="";
+    if($("p-pw").hidden){$("p-pw").hidden=false;setMode(mode);$("a-pw").focus();return}
+    var pw=$("a-pw").value;
+    if(pw.length<6){$("a-err").textContent="Enter your password (6 or more characters).";return}
+    (mode==="login"?auth.signInWithEmailAndPassword(em,pw):auth.createUserWithEmailAndPassword(em,pw)).catch(pwErr);
+  };
+  $("a-fg").onclick=function(e){e.preventDefault();var m=$("a-em").value.trim();if(!m){$("a-err").textContent="Enter your email first.";return}auth.sendPasswordResetEmail(m).then(function(){$("a-err").textContent="Password reset email sent. Check your inbox and spam folder."}).catch(pwErr)};
+  $("out").onclick=function(){auth.signOut()};
+  auth.onAuthStateChanged(async function(u){
+    if(!u){stop();uid=null;adm=false;document.body.classList.remove("admin");location.hash="#home";showAuth("");return}
+    guest=false;uid=u.uid;
+    try{adm=(await db.doc("admins/"+uid).get()).exists}catch(e){adm=false}
+    document.body.classList.toggle("admin",adm);$("auth").hidden=true;drawer();route();start();
+  });
+}
+var certs={},evs=[],docs=[],enq=[],lang="en",guest=false,mode="login",GM=["home","notices","events","training"];
+var L={en:{home:"Home",members:"Vendors",notices:"Notices",events:"Events",docs:"Documents",training:"Training",card:"Member card",profile:"Profile",admin:"Admin",out:"Sign out",hero:"Powering Odisha\u2019s solar future"},
+hi:{home:"\u0939\u094b\u092e",members:"\u0935\u0947\u0902\u0921\u0930",notices:"\u0938\u0942\u091a\u0928\u093e\u090f\u0901",events:"\u0915\u093e\u0930\u094d\u092f\u0915\u094d\u0930\u092e",docs:"\u0926\u0938\u094d\u0924\u093e\u0935\u0947\u091c\u093c",training:"\u092a\u094d\u0930\u0936\u093f\u0915\u094d\u0937\u0923",card:"\u0938\u0926\u0938\u094d\u092f \u0915\u093e\u0930\u094d\u0921",profile:"\u092a\u094d\u0930\u094b\u092b\u093c\u093e\u0907\u0932",admin:"\u090f\u0921\u092e\u093f\u0928",out:"\u0938\u093e\u0907\u0928 \u0906\u0909\u091f",hero:"\u0913\u0921\u093f\u0936\u093e \u0915\u0947 \u0938\u094c\u0930 \u092d\u0935\u093f\u0937\u094d\u092f \u0915\u094b \u090a\u0930\u094d\u091c\u093e"},
+or:{home:"\u0b39\u0b4b\u0b2e\u0b4d",members:"\u0b2d\u0b47\u0b23\u0b4d\u0b21\u0b30",notices:"\u0b2c\u0b3f\u0b1c\u0b4d\u0b1e\u0b2a\u0b4d\u0b24\u0b3f",events:"\u0b15\u0b3e\u0b30\u0b4d\u0b2f\u0b4d\u0b2f\u0b15\u0b4d\u0b30\u0b2e",docs:"\u0b26\u0b32\u0b3f\u0b32",training:"\u0b2a\u0b4d\u0b30\u0b36\u0b3f\u0b15\u0b4d\u0b37\u0b23",card:"\u0b38\u0b26\u0b38\u0b4d\u0b5f \u0b15\u0b3e\u0b30\u0b4d\u0b21",profile:"\u0b2a\u0b4d\u0b30\u0b4b\u0b2b\u0b3e\u0b07\u0b32\u0b4d",admin:"\u0b06\u0b21\u0b2e\u0b3f\u0b28\u0b4d",out:"\u0b38\u0b3e\u0b07\u0b28\u0b4d \u0b06\u0b09\u0b1f\u0b4d",hero:"\u0b13\u0b21\u0b3c\u0b3f\u0b36\u0b3e\u0b30 \u0b38\u0b4c\u0b30 \u0b2d\u0b2c\u0b3f\u0b37\u0b4d\u0b5f\u0b24\u0b15\u0b41 \u0b36\u0b15\u0b4d\u0b24\u0b3f"}};
+var MENU=["home","members","notices","events","docs","training","card","profile","admin"];
+try{lang=localStorage.getItem("lang")||"en"}catch(e){}
+if(!L[lang])lang="en";
+var IC={"home": "M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z", "members": "M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z", "notices": "M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z", "events": "M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z", "docs": "M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13z", "training": "M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z", "card": "M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM9 7a2 2 0 110 4 2 2 0 010-4zm4 9H5v-1c0-1.33 2.67-2 4-2s4 .67 4 2v1zm6-3h-4v-2h4v2zm0-3h-4V8h4v2z", "profile": "M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z", "admin": "M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"};
+function ic(k){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC[k]+'"/></svg>'}
+function drawer(){var items=guest?GM:MENU.filter(function(k){return k!=="admin"||adm});$("dnav").innerHTML=items.map(function(k){return '<a href="#'+k+'" data-v="'+k+'">'+ic(k)+L[lang][k]+'</a>'}).join('')+(guest?'<a href="#" id="dsign">'+ic("profile")+'Sign in / Register</a><a href="#" id="denq">'+ic("notices")+'Send an enquiry</a>':'<a href="#" id="dout">'+ic("admin")+L[lang].out+'</a>');document.body.classList.toggle("guest",guest);$("hh").textContent=L[lang].hero;document.documentElement.lang=lang;var u=null;try{u=firebase.apps.length?firebase.auth().currentUser:null}catch(e){}$("dwho").textContent=guest?"Guest":((u&&u.email)||"")+(adm?" \u00b7 Admin":"");document.querySelectorAll(".tile").forEach(function(a){var k=a.getAttribute("data-k");a.querySelector("span").textContent=L[lang][k]});route()}
+function openD(){$("drawer").classList.add("on");$("scrim").hidden=false}
+function closeD(){$("drawer").classList.remove("on");$("scrim").hidden=true}
+$("mb").onclick=openD;$("scrim").onclick=closeD;
+document.querySelector(".lang").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;lang=b.getAttribute("data-l");try{localStorage.setItem("lang",lang)}catch(x){}drawer()});
+$("dnav").addEventListener("click",function(e){var i=e.target.id;if(i==="dout"){e.preventDefault();firebase.auth().signOut()}if(i==="dsign"){e.preventDefault();closeD();showAuth("")}if(i==="denq"){e.preventDefault();closeD();showAuth("",true)}});
+function byTs(a,b){return (b.ts||0)-(a.ts||0)}
+function link(u){return /^https?:\/\//i.test(u)?u:""}
+function snap(name,fn){unsubs.push(db.collection(name).onSnapshot(function(s){fn(s.docs.map(function(d){return Object.assign({},d.data(),{id:d.id})}))},fail))}
+function more(){
+  snap("certs",function(a){certs={};a.forEach(function(x){certs[x.id]=1});card();arender()});
+  snap("events",function(a){evs=a.sort(byTs);erender()});
+  snap("docs",function(a){docs=a.sort(byTs);erender()});
+  if(adm)snap("enquiries",function(a){enq=a.sort(byTs);erender()});
+}
+function card(){
+  var m=mem.filter(function(x){return x.id===uid})[0];
+  if(!m||!ver[uid]){$("idc").innerHTML='<div class="empty">Your member card appears here after the association verifies your profile.</div>';return}
+  $("idc").innerHTML='<div class="idcard"><img src="logo.jpg" alt="" width="64" height="64"><div><div class="meta" style="margin:0">OREVA MEMBER</div><h3>'+esc(m.firm)+'</h3><div>'+esc(m.owner)+'</div><div class="meta">'+esc(m.dist)+'</div><div><b>ID: OREVA-'+esc(uid.slice(0,6).toUpperCase())+'</b></div>'+(certs[uid]?'<span class="tag" style="margin-top:6px">Certified</span>':'')+'</div></div><p class="note">Take a screenshot to save or share your card.</p>';
+}
+function erender(){
+  $("evlist").innerHTML=evs.map(function(e){return '<div class="card"><h3>'+esc(e.t)+'</h3><div class="meta">'+esc(e.d)+(e.p?' \u00b7 '+esc(e.p):'')+'</div><p style="margin:6px 0 0;white-space:pre-wrap">'+esc(e.b)+'</p></div>'}).join('')||'<div class="empty">No events yet.</div>';
+  $("dclist").innerHTML=docs.map(function(d){var u=link(d.u);return '<div class="card"><h3>'+esc(d.t)+'</h3>'+(u?'<a class="call" target="_blank" rel="noopener" href="'+esc(u)+'">Open</a>':'')+'</div>'}).join('')||'<div class="empty">No documents yet.</div>';
+  if(!adm)return;
+  $("aev").innerHTML=evs.map(function(e){return '<div class="card"><strong>Event: '+esc(e.t)+'</strong><br><button class="sm" data-act="de" data-id="'+esc(e.id)+'">Delete</button></div>'}).concat(docs.map(function(d){return '<div class="card"><strong>Document: '+esc(d.t)+'</strong><br><button class="sm" data-act="dd" data-id="'+esc(d.id)+'">Delete</button></div>'})).join('')||'<div class="empty">None.</div>';
+  $("aenq").innerHTML=enq.map(function(q){var p=digits(q.ph);return '<div class="card"><h3>'+esc(q.n)+'</h3><div class="meta">'+esc(q.d)+'</div><p style="margin:4px 0;white-space:pre-wrap">'+esc(q.m)+'</p>'+(p?'<a class="call" href="tel:'+p+'">Call '+p+'</a> ':'')+'<button class="sm" data-act="dq" data-id="'+esc(q.id)+'">Delete</button></div>'}).join('')||'<div class="empty">No enquiries yet.</div>';
+}
+$("ev-post").onclick=async function(){var t=$("ev-t").value.trim();if(!t)return;var ts=Date.now();try{await db.doc("events/e"+ts).set({t:t,d:$("ev-d").value.trim(),p:$("ev-p").value.trim(),b:$("ev-b").value.trim(),ts:ts});["ev-t","ev-d","ev-p","ev-b"].forEach(function(i){$(i).value=""})}catch(e){}};
+$("dc-post").onclick=async function(){var t=$("dc-t").value.trim(),u=$("dc-u").value.trim();if(!t||!link(u)){$("dc-err").textContent="Enter a title and a link starting with https://";return}$("dc-err").textContent="";var ts=Date.now();try{await db.doc("docs/d"+ts).set({t:t,u:u,ts:ts});$("dc-t").value="";$("dc-u").value=""}catch(e){}};
+opts($("e-d"),DISTRICTS);
+function setMode(m){mode=m;var pw=!$("p-pw").hidden;$("a-next").textContent=pw?(m==="login"?"Sign in":"Create account"):"Next";$("a-regtxt").textContent=m==="login"?"Haven\u2019t registered with OREVA yet?":"Already registered?";$("a-regtail").textContent=m==="login"?" to Register Now":" to Sign in";$("a-q").textContent=m==="login"?"Enter your registered email":"Enter your email to register"}
+$("a-reg").onclick=function(e){e.preventDefault();setMode(mode==="login"?"register":"login")};
+$("a-eq").onclick=function(e){e.preventDefault();showAuth("",true)};
+$("a-eqb").onclick=function(e){e.preventDefault();showAuth("")};
+function startGuest(){stop();if(!db)return;snap("notices",function(a){notes=a.sort(byTs);nrender()});snap("events",function(a){evs=a.sort(byTs);erender()})}
+$("a-guest").onclick=function(){if(!db){$("a-err").textContent="Not available right now.";return}guest=true;uid=null;adm=false;$("auth").hidden=true;location.hash="#home";drawer();startGuest()};
+$("e-go").onclick=async function(){
+  var n=$("e-n").value.trim(),p=digits($("e-p").value),m=$("e-m").value.trim();
+  if(!n||!m||!/^[6-9]\d{9}$/.test(p)){$("e-err").textContent="Enter your name, a valid 10-digit mobile number and your message.";return}
+  if(!db){$("e-err").textContent="Not available right now.";return}
+  try{await db.collection("enquiries").add({n:n.slice(0,90),ph:p,d:$("e-d").value,m:m.slice(0,900),ts:Date.now()});$("e-err").textContent="Thank you. The association will contact you.";$("e-n").value="";$("e-p").value="";$("e-m").value=""}catch(e){$("e-err").textContent="Could not send. Check your internet and try again."}
+};
+$("q").addEventListener("input",function(e){st.q=e.target.value;render()});
+$("dist").addEventListener("change",function(e){st.d=e.target.value;render()});
+$("cats").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;st.c=b.getAttribute("data-c");chipRow($("cats"),0,false);render()});
+$("f-cats").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var c=b.getAttribute("data-c"),i=pc.indexOf(c);if(i>-1)pc.splice(i,1);else pc.push(c);chipRow($("f-cats"),0,true)});
+$("disc").addEventListener("change",function(e){st.e=e.target.value;render()});
+$("f-discs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var c=b.getAttribute("data-c"),i=pd.indexOf(c);if(i>-1)pd.splice(i,1);else pd.push(c);dchips()});
+$("save").addEventListener("click",async function(){
+  var v={owner:$("f-owner").value.trim(),firm:$("f-firm").value.trim(),dist:$("f-dist").value,cats:pc.slice(),discoms:pd.slice(),ph:digits($("f-ph").value),oreda:$("f-oreda").value.trim(),addr:$("f-addr").value.trim(),about:$("f-about").value.trim(),ts:Date.now()};
+  $("saved").hidden=true;
+  if(!v.owner||!v.firm){$("err").textContent="Enter the owner name and firm name.";return}
+  if(!/^[6-9]\d{9}$/.test(v.ph)){$("err").textContent="Enter a valid 10-digit mobile number.";return}
+  $("err").textContent="";
+  try{await db.doc("members/"+uid).set(v);$("saved").hidden=false}catch(e){$("err").textContent="Could not save. You may not have permission yet. Ask the association admin."}
+});
+$("npost").addEventListener("click",async function(){
+  var t=$("n-t").value.trim(),b=$("n-b").value.trim();if(!t||!b)return;
+  try{var ts=Date.now();await db.doc("notices/n"+ts).set({t:t,b:b,ts:ts});$("n-t").value="";$("n-b").value=""}catch(e){}
+});
+document.addEventListener("click",async function(e){
+  var b=e.target.closest("button[data-act]");if(!b||!adm)return;
+  var a=b.getAttribute("data-act"),id=b.getAttribute("data-id");
+  if(/^(rm|dn|de|dd|dq)$/.test(a)&&!b.getAttribute("data-c")){b.setAttribute("data-c","1");b.textContent="Tap again to confirm";return}
+  try{
+    if(a==="v"){if(ver[id])await db.doc("verified/"+id).delete();else await db.doc("verified/"+id).set({ok:true})}
+    if(a==="rm"){await db.doc("members/"+id).delete();await db.doc("verified/"+id).delete()}
+    if(a==="dn")await db.doc("notices/"+id).delete();if(a==="de")await db.doc("events/"+id).delete();if(a==="dd")await db.doc("docs/"+id).delete();if(a==="dq")await db.doc("enquiries/"+id).delete();if(a==="c"){if(certs[id])await db.doc("certs/"+id).delete();else await db.doc("certs/"+id).set({ok:true})}
+  }catch(x){}
+});
+function route(){closeD();window.scrollTo(0,0);
+  var h=(location.hash||"#home").slice(1);if(["home","members","notices","events","docs","training","card","profile","admin"].indexOf(h)<0||(h==="admin"&&!adm)||(guest&&["members","docs","card","profile"].indexOf(h)>-1))h="home";
+  ["home","members","notices","events","docs","training","card","profile","admin"].forEach(function(v){$(v).classList.toggle("on",v===h)});
+  document.querySelectorAll("#dnav a").forEach(function(a){if(a.getAttribute("data-v")===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+}
+window.addEventListener("hashchange",route);drawer();setTimeout(function(){var sp=$("splash");if(!sp)return;sp.style.opacity=0;setTimeout(function(){sp.remove()},450)},1200);chipRow($("cats"),0,false);chipRow($("f-cats"),0,true);dchips();route();init();
+</script>
+</body>
+</html>
